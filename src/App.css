@@ -1,0 +1,497 @@
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── PAGE SHELL ── */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #0f0818 0%, #000 75%);
+}
+
+/* ══════════════════════════════════════════
+   BANNER — 300 × 600
+══════════════════════════════════════════ */
+.banner {
+  width: 300px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.3),
+    0 16px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Background image */
+.banner-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/bg-texture/purple-bg5.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* No overlay gradients — UI readability handled by text shadows only */
+.deco-top-gradient,
+.deco-bottom-gradient {
+  display: none;
+}
+
+/* ── CANVAS ── */
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.canvas-layer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Disable cursor + pointer during cinematic reveal */
+.banner-phase-reveal,
+.banner-phase-loading {
+  cursor: default !important;
+}
+.banner-phase-reveal .canvas-layer,
+.banner-phase-loading .canvas-layer {
+  pointer-events: none;
+}
+.banner-phase-reveal *,
+.banner-phase-loading * {
+  cursor: default !important;
+}
+
+/* ══════════════════════════════════════════
+   TOP CARD — brand + hero copy
+══════════════════════════════════════════ */
+.top-card {
+  position: absolute;
+  top: 18px; left: 18px; right: 18px;
+  padding: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Staggered entrance: each top-card child eases in one after another */
+.top-card > * {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.top-card.visible > *:nth-child(1) { transition-delay: 0.00s; }
+.top-card.visible > *:nth-child(2) { transition-delay: 0.12s; }
+.top-card.visible > *:nth-child(3) { transition-delay: 0.24s; }
+.top-card.visible > *:nth-child(4) { transition-delay: 0.36s; }
+.top-card.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* (visibility toggled per-child above) */
+
+/* Horizontal row — Cobalt Violet left, Samsung right */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Horizontal row — eyebrow left, Learn more right */
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+/* ══════════════════════════════════════════
+   LIQUID GLASS — blur + light tint (no dark)
+══════════════════════════════════════════ */
+.liquid {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 100px;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(100px) saturate(180%);
+  background-color: #a5c9d95c;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.14);
+  width: fit-content;
+}
+
+.brand-liquid {
+  padding: 7px 14px;
+}
+
+.brand-logo {
+  width: 72px;
+  height: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════
+   BOTTOM CARD — colour + CTAs
+══════════════════════════════════════════ */
+.bottom-card {
+  position: absolute;
+  bottom: 18px; left: 18px; right: 18px;
+  padding: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 58px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.bottom-card .cta-link {
+  align-self: flex-end;
+}
+
+.bottom-card > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.bottom-card.visible > *:nth-child(1) { transition-delay: 0.50s; }
+.bottom-card.visible > *:nth-child(2) { transition-delay: 0.65s; }
+.bottom-card.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Eyebrow: tiny label with pulsing dot ── */
+.eyebrow {
+  gap: 7px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 6px 12px;
+}
+
+.eyebrow-text {
+  color: #BF64FF;
+}
+
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #B8A6FF;
+  box-shadow: 0 0 6px rgba(180, 140, 255, 0.85);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.25); opacity: 0.75; }
+}
+
+/* ── Product hero ── */
+.product-name {
+  font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  padding: 6px 14px;
+}
+
+.product-text {
+  color: #BF64FF;
+}
+
+.plus-sign {
+  font-weight: 700;
+}
+
+/* ── Galaxy AI line ── */
+.ai-line {
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+/* ── Galaxy AI: seamless animated blue-violet gradient ── */
+.ai-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  /* Palindromic gradient — start & end match → seamless loop */
+  background: linear-gradient(
+    90deg,
+    #7EC9FF 0%,
+    #3E84EB 25%,
+    #B89EFF 50%,
+    #3E84EB 75%,
+    #7EC9FF 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ai-shimmer 5s linear infinite;
+}
+
+@keyframes ai-shimmer {
+  from { background-position: 0% 50%; }
+  to   { background-position: -200% 50%; }
+}
+
+.ai-sparkle {
+  width: 18px;
+  height: 18px;
+  filter:
+    drop-shadow(0 0 4px rgba(130, 200, 255, 1))
+    drop-shadow(0 0 10px rgba(120, 170, 255, 0.75));
+  animation: sparkle-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sparkle-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+  50%      { transform: scale(1.12) rotate(8deg); opacity: 1; }
+}
+
+/* Colour row — swatch + label */
+.color-line {
+  gap: 8px;
+  padding: 7px 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 6px 11px;
+  font-family: 'Outfit', sans-serif;
+  color: #FFFFFF;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chip-value {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.chip-unit {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Floating chips around the phone — don't block drag */
+.chip-floating {
+  position: absolute;
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.9s ease 0.5s, transform 0.9s ease 0.5s;
+}
+
+.chip-floating.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chip-200mp {
+  top: 210px;
+  left: 14px;
+  animation: chip-float-a 5s ease-in-out infinite;
+}
+
+.chip-battery {
+  bottom: 180px;
+  right: 14px;
+  animation: chip-float-b 6s ease-in-out infinite;
+}
+
+@keyframes chip-float-a {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+@keyframes chip-float-b {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 5px; }
+}
+
+.color-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7A5AC4 0%, #B094EC 45%, #4C2E96 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.4),
+    0 0 8px rgba(155, 110, 235, 0.85);
+  flex-shrink: 0;
+}
+
+.color-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* CTA row — Samsung has primary filled button + link CTA */
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Primary: Samsung filled white pill */
+.cta-primary {
+  font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #0a0612;
+  background: #ffffff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  outline: none;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255,255,255,0.5) inset;
+}
+
+.cta-primary:hover {
+  background: #F5F5F5;
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255,255,255,0.6) inset;
+}
+
+/* Secondary text link with arrow (Samsung "Learn more" pattern) */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.06) 100%);
+  background-color: #6c6ca894;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 16px rgba(0, 0, 0, 0.14);
+  padding: 9px 16px;
+  border-radius: 100px;
+  color: #ffffff;
+  font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.cta-link:hover {
+  gap: 10px;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.10) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.cta-link svg {
+  transition: transform 0.25s ease;
+  opacity: 0.9;
+}
+
+/* ══════════════════════════════════════════
+   LOADING
+══════════════════════════════════════════ */
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  background: #0a0612;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 30;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-gif {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.loader-logo {
+  width: 96px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
